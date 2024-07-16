@@ -1,6 +1,51 @@
 # 常用API：
+## QgsVectorLayer
+### 初始化相关
+* QgsVectorLayer(const QString &layerPath, const QString &baseName, const QString &providerKey)：构造函数，根据文件路径创建矢量图层。
+* bool isValid()：检查图层是否有效。
+* bool readLayerXML(const QDomNode &layerNode)：从 XML 中读取图层设置。
+* bool writeLayerXML(QDomNode &layerNode, QDomDocument &doc)：将图层设置写入 XML。
+### 符号和样式
+* void setRenderer(QgsFeatureRenderer *renderer)：设置图层的特征渲染器，用于定义如何显示图层中的要素。
+* QgsFeatureRenderer *renderer()：返回图层的特征渲染器。
+* void setLayerTransparency(int transparency)：设置图层的透明度。
+* int transparency()：返回图层的透明度。
+### 数据操作
+* bool startEditing()：开始编辑图层的要素。
+* bool commitChanges()：提交编辑的更改到图层。
+* bool addFeature(const QgsFeature &feature)：向图层添加新的要素。
+* bool deleteFeature(int featureId)：删除指定 ID 的要素。
+### 数据访问
+* QgsFeatureIterator getFeatures(const QgsFeatureRequest &request = QgsFeatureRequest())：根据请求获取图层中的要素迭代器。
+* QgsFeature *getFeature(int featureId)：根据要素 ID 获取图层中的要素对象。
+
+## QgsProject
+### 初始化相关
+* QgsProject()：构造函数，创建一个新的项目对象。
+* static QgsProject *instance()：获取项目的单例实例。
+* bool read(const QString &filename)：从文件中读取项目。
+* bool write(const QString &filename)：将项目写入文件。
+### 项目信息
+* QString fileName()：返回当前项目的文件名。
+* void setTitle(const QString &title)：设置项目的标题。
+* QString title()：返回项目的标题。
+### 图层相关
+* bool addMapLayer(QgsMapLayer *layer, bool addToLegend = true)：添加地图图层到项目中。
+* void removeMapLayer(const QString &layerId)：从项目中移除指定 ID 的地图图层。
+* QList<QgsMapLayer *> mapLayers()：返回当前项目中所有地图图层的列表。
+* QgsMapLayer *mapLayer(const QString &layerId)：根据图层 ID 获取地图图层对象。
+### 坐标相关
+* void setDefaultCrs(const QgsCoordinateReferenceSystem &crs)：设置项目的默认坐标系统。
+* QgsCoordinateReferenceSystem defaultCrs()：返回项目的默认坐标系统。
+* bool setLayerCrs(const QString &layerId, const QgsCoordinateReferenceSystem &crs)：设置指定图层的坐标系统。
+*QgsCoordinateReferenceSystem layerCrs(const QString &layerId)：返回指定图层的坐标系统。
+### 其它
+* bool write()：将项目保存到其当前文件名中。
+* void clear()：清除项目中的所有图层和设置，相当于重置项目状态。
+* void layerTreeChanged()：当图层树结构或属性发生变化时发出信号，通常用于刷新地图视图。
 ## QgsLayerTreeMapCanvasBridge：
 ### 初始化与设置相关函数：
+* QgsLayerTreeMapCanvasBridge(QObject *parent = nullptr)：构造函数
 * void setLayerTree(QgsLayerTree *tree)：设置图层树对象，建立桥梁与图层树之间的连接。
 * void setMapCanvas(QgsMapCanvas *canvas)：设置地图画布对象，建立桥梁与地图画布之间的连接。
 ### 信号
@@ -18,6 +63,7 @@
 * void mapCanvasLayersSyncEnabled()：返回是否启用了地图画布与图层树的同步。
 ## QgsMapCanvas
 ### 初始化
+* QgsMapCanvas(QWidget *parent = nullptr)：构造函数
 * void setLayerSet(const QStringList &layerIds)：设置要在地图画布上显示的图层集合。
 * void setExtent(const QgsRectangle &extent)：设置地图画布的显示范围。
 * void setDestinationCrs(const QgsCoordinateReferenceSystem &crs)：设置地图画布的目标坐标系。

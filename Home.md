@@ -1,4 +1,4 @@
-# 常用API：
+# 常用类及其函数：
 ## QgsVectorLayer
 ### 初始化相关
 * QgsVectorLayer(const QString &layerPath, const QString &baseName, const QString &providerKey)：构造函数，根据文件路径创建矢量图层。

@@ -1,0 +1,1 @@
+void setMapCanvas(QgsMapCanvas *canvas)：设置地图画布对象，建立桥梁与地图画布之间的连接。

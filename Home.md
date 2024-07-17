@@ -81,6 +81,7 @@
 * void mouseReleaseEvent(QMouseEvent *event)：处理鼠标释放事件。
 * void mouseMoveEvent(QMouseEvent *event)：处理鼠标移动事件。
 ## QgsMapToolIdentify：识别地图要素与交互
+* https://api.qgis.org/api/3.20/classQgsMapToolIdentify.html
 ### 初始化
 * QgsMapToolIdentify(QgsMapCanvas *canvas)：构造函数
 * void setLayer(QgsMapLayer *layer)：设置要进行识别的图层

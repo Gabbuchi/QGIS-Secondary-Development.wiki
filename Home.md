@@ -90,3 +90,6 @@
 * void setIdentifyMode(QgsMapToolIdentify::IdentifyMode mode)：设置识别模式，如单一要素、首要要素或所有要素
 * virtual void canvasReleaseEvent(QgsMapMouseEvent *e)：当在地图画布上释放鼠标按钮时调用，执行要素识别操作
 * const QList<QgsMapToolIdentify::IdentifyResult> &identifyResults() const：返回识别结果列表，包含最后一次执行识别操作后获取的所有识别结果
+## QgsFeature：表示单个要素的类
+* https://api.qgis.org/api/3.20/classQgsFeature.html
+## QgsFeatureIterator：图层要素迭代器

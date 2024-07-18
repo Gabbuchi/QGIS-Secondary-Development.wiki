@@ -93,3 +93,7 @@
 ## QgsFeature：表示单个要素的类
 * https://api.qgis.org/api/3.20/classQgsFeature.html
 ## QgsFeatureIterator：图层要素迭代器
+
+##QgsMapToolPan:地图平移工具
+
+##QgsMapToolZoom：地图放大缩小工具

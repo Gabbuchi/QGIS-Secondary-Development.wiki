@@ -97,3 +97,23 @@
 ## QgsMapToolPan:地图平移工具
 
 ## QgsMapToolZoom：地图放大缩小工具
+
+## QgsFeatureIds:存储要素标识符，并支持快速增删改查等操作
+### 初始化
+* QgsFeatureIds()：构造函数，创建一个空的要素标识符集合。
+* QgsFeatureIds(const QgsFeatureIds &other)：拷贝构造函数，用于从另一个 QgsFeatureIds 对象拷贝构造新对象。
+* ~QgsFeatureIds()：析构函数，释放资源。
+### 增加
+* void add(QgsFeatureId fid)：向集合中添加指定的要素标识符。
+* void add(const QgsFeatureIds &fids)：将另一个 QgsFeatureIds 对象中的所有要素标识符添加到当前集合中。
+### 删除
+* void remove(QgsFeatureId fid)：从集合中移除指定的要素标识符。
+* void remove(const QgsFeatureIds &fids)：从集合中移除另一个 QgsFeatureIds 对象中的所有要素标识符。
+* void clear()：清空集合，移除所有的要素标识符。
+### 查找
+* bool contains(QgsFeatureId fid) const：判断集合中是否包含指定的要素标识符。
+* int size() const：返回集合中要素标识符的数量。
+* QgsFeatureId at(int index) const：返回集合中指定索引位置的要素标识符。
+* QgsFeatureId first() const：返回集合中第一个要素标识符。
+* QgsFeatureId last() const：返回集合中最后一个要素标识符。
+* bool isEmpty() const：判断集合是否为空。

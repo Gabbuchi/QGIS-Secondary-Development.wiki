@@ -121,3 +121,12 @@
 * QgisFillSymbol：设置填充颜色、属性等
 * QgisMarkerSymbol: 设置标记的样式
 * QgisLineSymbol: 设置线条的样式
+## QgsWkbTypes：检查几何类型
+### 提供多种静态函数来检查当前vectorlayer的几何类型
+* QgsWkbTypes::UnknownGeometry: 未知几何类型。
+* QgsWkbTypes::PointGeometry: 点几何类型。
+* QgsWkbTypes::LineGeometry: 线几何类型。
+* QgsWkbTypes::PolygonGeometry: 面几何类型（多边形）。
+* QgsWkbTypes::MultiPointGeometry: 多点几何类型。
+* QgsWkbTypes::MultiLineGeometry: 多线几何类型。
+* QgsWkbTypes::MultiPolygonGeometry: 多面几何类型（多个多边形）

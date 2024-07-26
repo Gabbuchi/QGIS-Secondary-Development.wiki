@@ -1,10 +1,13 @@
 # 常用类及其函数：
+## 获取当前vectorlayer
+* QgsVectorLayer* layer = qobject_cast<QgsVectorLayer*>(mapcanvas->layer(0));
 ## QgsVectorLayer
 ### 初始化相关
 * QgsVectorLayer(const QString &layerPath, const QString &baseName, const QString &providerKey)：构造函数，根据文件路径创建矢量图层。
 * bool isValid()：检查图层是否有效。
 * bool readLayerXML(const QDomNode &layerNode)：从 XML 中读取图层设置。
 * bool writeLayerXML(QDomNode &layerNode, QDomDocument &doc)：将图层设置写入 XML。
+* QgsWkbTypes geometryType:返回当前的几何类型，可结合QgsWkbTypes类提供的静态函数使用。
 ### 符号和样式
 * void setRenderer(QgsFeatureRenderer *renderer)：设置图层的特征渲染器，用于定义如何显示图层中的要素。
 * QgsFeatureRenderer *renderer()：返回图层的特征渲染器。

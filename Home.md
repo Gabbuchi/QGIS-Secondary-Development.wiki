@@ -117,3 +117,7 @@
 * QgsFeatureId first() const：返回集合中第一个要素标识符。
 * QgsFeatureId last() const：返回集合中最后一个要素标识符。
 * bool isEmpty() const：判断集合是否为空。
+## 抽象类 QgisSymbol
+* QgisFillSymbol：设置填充颜色、属性等
+* QgisMarkerSymbol: 设置标记的样式
+* QgisLineSymbol: 设置线条的样式

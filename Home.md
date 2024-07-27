@@ -133,3 +133,4 @@
 * QgsWkbTypes::MultiPointGeometry: 多点几何类型。
 * QgsWkbTypes::MultiLineGeometry: 多线几何类型。
 * QgsWkbTypes::MultiPolygonGeometry: 多面几何类型（多个多边形）
+## QgsRubberBand：临时图层，用于绘制临时图形、高亮显示

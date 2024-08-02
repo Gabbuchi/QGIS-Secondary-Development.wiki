@@ -134,3 +134,7 @@
 * QgsWkbTypes::MultiLineGeometry: 多线几何类型。
 * QgsWkbTypes::MultiPolygonGeometry: 多面几何类型（多个多边形）
 ## QgsRubberBand：临时图层，用于绘制临时图形、高亮显示
+## QGSLineSymbolLayer:继承自QgsSymbolLayer
+* QgsMarkerLineSymbolLayer:marker类型边界线
+* QgsSimpleLineSymbolLayer:线类型
+* ...见官方wiki
